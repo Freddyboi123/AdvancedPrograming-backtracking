@@ -1,11 +1,10 @@
-package app;
+package app.WithObjects;
 
-
-import java.util.Arrays;
 
 public class Maze {
     static final int ROWS = 6, COLS = 6;
-    static int[][] directions = {{-1,0},{1,0},{0,-1},{0,1}};
+    // down, right, up, left (the order required by the assignment)
+    static int[][] directions = {{1,0},{0,1},{-1,0},{0,-1}};
 
     static public MazeNode[][] buildMaze(){
         int[][] maze = {
@@ -32,7 +31,7 @@ public class Maze {
                 if (mazeNodes[r][c] == null) continue;
                 for(int[]d:directions){
                     int nr = r + d[0], nc = c + d[1];
-                    if(nr >= 0 && nr < ROWS && nc > 0 && nc < COLS && mazeNodes[nr][nc] != null){
+                    if(nr >= 0 && nr < ROWS && nc >= 0 && nc < COLS && mazeNodes[nr][nc] != null){
                         mazeNodes[r][c].addNeighbor(mazeNodes[nr][nc]);
                     }
                 }
